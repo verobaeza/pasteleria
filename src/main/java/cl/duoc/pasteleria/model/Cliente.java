@@ -3,12 +3,12 @@ package cl.duoc.pasteleria.model;
 public class Cliente {
     private String rut;
     private String nombreCompleto;
-    private int telefono;
+    private String telefono;
 
     public Cliente() {
     }
 
-    public Cliente(String rut, String nombreCompleto, int telefono) {
+    public Cliente(String rut, String nombreCompleto, String telefono) {
         this.rut = rut;
         this.nombreCompleto = nombreCompleto;
         this.telefono = telefono;
@@ -30,11 +30,11 @@ public class Cliente {
         this.nombreCompleto = nombreCompleto;
     }
 
-    public int getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(int telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 }

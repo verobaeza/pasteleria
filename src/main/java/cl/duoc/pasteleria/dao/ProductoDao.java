@@ -12,4 +12,5 @@ public interface ProductoDao {
 
     void eliminar (String codigo) throws PersistenciaException;
 
+
 }
