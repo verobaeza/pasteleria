@@ -7,8 +7,8 @@ public class Torta extends Producto {
 
     public Torta(String codigo, String nombre, int cantidad, double precioBase, Cliente cliente, String relleno, String masa) {
         super(codigo, nombre, cantidad, precioBase, cliente);
-        this.relleno = relleno;
-        this.masa = masa;
+        this.setRelleno(relleno);
+        this.setMasa(masa);
     }
 
     public String getRelleno() {
@@ -16,6 +16,8 @@ public class Torta extends Producto {
     }
 
     public void setRelleno(String relleno) {
+        if (relleno == null || relleno.isEmpty())
+            throw new IllegalArgumentException("El relleno es obligatorio.");
         this.relleno = relleno;
     }
 
@@ -24,10 +26,17 @@ public class Torta extends Producto {
     }
 
     public void setMasa(String masa) {
+        if (masa == null || masa.isEmpty())
+            throw new IllegalArgumentException("El masa es obligatorio.");
         this.masa = masa;
     }
     @Override
     public double getPrecioFinal() {
-        return 0;
+        double precio = this.getPrecioBase();
+
+        if (this.relleno.equals("Frambuesa")) {
+            precio+= 3000;
+        }
+        return precio * this.getCantidad();
     }
 }
