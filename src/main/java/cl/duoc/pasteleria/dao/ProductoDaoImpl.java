@@ -60,11 +60,49 @@ public class ProductoDaoImpl implements ProductoDao {
 
         }
         return listaProducto;
-        
+
     }
 
     @Override
     public void insertar(Producto producto) throws PersistenciaException {
+        if (producto instanceof Torta) {
+            Torta torta = (Torta) producto;
+            String sql = "INSERT INTO producto (codigo, nombre, cantidad, precioBase, id_tipo, rut_cliente," +
+                    "relleno, masa) VALUES (?, ?, ?, ?,?,?,?,?)";
+            try (Connection con =DatabaseConnection.getConnection();
+                 PreparedStatement ps = con.prepareStatement(sql);) {
+                ps.setString(1, torta.getCodigo());
+                ps.setString(2,torta.getNombre());
+                ps.setInt(3, torta.getCantidad());
+                ps.setDouble(4, torta.getPrecioBase());
+                ps.setInt(5, 1);
+                ps.setString(6, torta.getCliente().getRut());
+                ps.setString(7, torta.getRelleno());
+                ps.setString(8, torta.getMasa());
+                ps.executeUpdate();
+
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al insertar el producto en la base de datos.", e);
+            }
+        } else if (producto instanceof Cupcake) {
+            Cupcake cupcake = (Cupcake) producto;
+            String sql = "INSERT INTO producto (codigo, nombre, cantidad, precioBase, id_tipo, rut_cliente," +
+                    "cobertura, conCajaRegalo) VALUES (?, ?, ?, ?,?,?,?,?)";
+            try(Connection con =DatabaseConnection.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);) {
+                ps.setString(1, cupcake.getCodigo());
+                ps.setString(2,cupcake.getNombre());
+                ps.setInt(3, cupcake.getCantidad());
+                ps.setDouble(4, cupcake.getPrecioBase());
+                ps.setInt(5, 2);
+                ps.setString(6, cupcake.getCliente().getRut());
+                ps.setString(7, cupcake.getCobertura());
+                ps.setBoolean(8, cupcake.isConCajaRegalo());
+                ps.executeUpdate();
+            } catch (SQLException e) {
+                throw new PersistenciaException("Error al insertar el producto en la base de datos.", e);
+            }
+        }
 
     }
 
