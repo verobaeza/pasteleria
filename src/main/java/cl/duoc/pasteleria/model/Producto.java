@@ -13,11 +13,11 @@ public abstract class Producto {
     }
 
     public Producto(String codigo, String nombre, int cantidad, double precioBase, Cliente cliente) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.cantidad = cantidad;
-        this.precioBase = precioBase;
-        this.cliente = cliente;
+        this.setCodigo(codigo);
+        this.setNombre(nombre);
+        this.setCantidad(cantidad);
+        this.setPrecioBase(precioBase);
+        this.setCliente(cliente);
     }
 
     public String getCodigo() {
@@ -25,6 +25,8 @@ public abstract class Producto {
     }
 
     public void setCodigo(String codigo) {
+        if (codigo == null || codigo.isEmpty())
+            throw new IllegalArgumentException("El codigo es obligatorio.");
         this.codigo = codigo;
     }
 
@@ -33,6 +35,8 @@ public abstract class Producto {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.isEmpty())
+            throw new IllegalArgumentException("El nombre es obligatorio.");
         this.nombre = nombre;
     }
 
@@ -41,6 +45,8 @@ public abstract class Producto {
     }
 
     public void setCantidad(int cantidad) {
+        if (cantidad <= 0)
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
         this.cantidad = cantidad;
     }
 
@@ -49,6 +55,8 @@ public abstract class Producto {
     }
 
     public void setPrecioBase(double precioBase) {
+        if (precioBase <= 0)
+            throw new IllegalArgumentException("El precio base debe ser mayor a 0.");
         this.precioBase = precioBase;
     }
 
@@ -57,6 +65,8 @@ public abstract class Producto {
     }
 
     public void setCliente(Cliente cliente) {
+        if (cliente == null)
+            throw new IllegalArgumentException("El cliente es obligatorio");
         this.cliente = cliente;
     }
 
