@@ -6,8 +6,8 @@ public class Cupcake extends Producto implements Regalable{
 
     public Cupcake(String codigo, String nombre, int cantidad, double precioBase, Cliente cliente, String cobertura, boolean conCajaRegalo) {
         super(codigo, nombre, cantidad, precioBase, cliente);
-        this.cobertura = cobertura;
-        this.conCajaRegalo = conCajaRegalo;
+        this.setCobertura(cobertura);
+        this.setConCajaRegalo(conCajaRegalo);
     }
 
     public String getCobertura() {
@@ -15,6 +15,8 @@ public class Cupcake extends Producto implements Regalable{
     }
 
     public void setCobertura(String cobertura) {
+        if (cobertura == null || cobertura.isEmpty())
+            throw new IllegalArgumentException("La cobertura es obligatoria.");
         this.cobertura = cobertura;
     }
 
@@ -28,7 +30,12 @@ public class Cupcake extends Producto implements Regalable{
 
     @Override
     public double getPrecioFinal() {
-        return 0;
+        double precio = this.getPrecioBase() * this.getCantidad();
+
+        if (this.conCajaRegalo){
+            precio += 2000;
+        }
+        return precio;
     }
 
     @Override
