@@ -1,5 +1,6 @@
 package cl.duoc.pasteleria.controller;
 
+import cl.duoc.pasteleria.app.AppNavigator;
 import cl.duoc.pasteleria.dao.PersistenciaException;
 import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Cupcake;
@@ -13,8 +14,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-
-import java.sql.SQLException;
 
 public class ListaController {
     @FXML private TableView<Producto> tablaProductos;
@@ -70,6 +69,11 @@ public class ListaController {
         alert.showAndWait();
         lblEstado.setText("Se produjo un error. Revisa la conexión.");
         e.printStackTrace();
+    }
+
+    @FXML
+    private void abrirFormulario() {
+        AppNavigator.showView("form-view.fxml", "");
     }
 
 

@@ -41,14 +41,14 @@
       <VBox prefHeight="350.0" prefWidth="31.0" BorderPane.alignment="CENTER" />
    </right>
    <top>
-      <VBox prefHeight="61.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="60.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
          <children>
             <Label prefHeight="7.0" prefWidth="202.0" text="Pastelería Dulce Encanto">
                <padding>
                   <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
                </padding>
             </Label>
-            <Label prefHeight="7.0" prefWidth="202.0" text="Gestión de Productos">
+            <Label prefHeight="7.0" prefWidth="202.0" text="Listado de productos">
                <padding>
                   <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
                </padding>
@@ -57,18 +57,18 @@
       </VBox>
    </top>
    <bottom>
-      <VBox prefHeight="114.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+      <VBox maxHeight="-Infinity" prefHeight="110.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="1000.0" spacing="50.0">
                <children>
-                  <Button mnemonicParsing="false" text="Button" />
-                  <Button mnemonicParsing="false" text="Button" />
-                  <Button mnemonicParsing="false" text="Button" />
+                  <Button mnemonicParsing="false" text="Editar" />
+                  <Button mnemonicParsing="false" text="Eliminar" />
+                  <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Agregar producto" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label fx:id="lblEstado" text="Estado" />
+                  <Label fx:id="lblEstado" />
                </children>
             </HBox>
          </children>

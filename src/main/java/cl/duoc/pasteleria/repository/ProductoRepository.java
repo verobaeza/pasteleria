@@ -3,6 +3,7 @@ package cl.duoc.pasteleria.repository;
 import cl.duoc.pasteleria.dao.PersistenciaException;
 import cl.duoc.pasteleria.dao.ProductoDao;
 import cl.duoc.pasteleria.dao.ProductoDaoImpl;
+import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Producto;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,5 +22,9 @@ public class ProductoRepository {
 
     public void insertar (Producto producto) throws PersistenciaException {
         productoDao.insertar(producto);
+    }
+
+    public Cliente buscarCliente (String rutCliente) throws PersistenciaException {
+        return productoDao.buscarCliente(rutCliente);
     }
 }

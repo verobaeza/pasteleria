@@ -116,4 +116,24 @@ public class ProductoDaoImpl implements ProductoDao {
 
     }
 
+    public Cliente buscarCliente(String rutCliente) throws PersistenciaException{
+        String sql = "SELECT * FROM cliente WHERE rut = ?";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, rutCliente);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Cliente(
+                            rs.getString("rut"),
+                            rs.getString("nombreCompleto"),
+                            rs.getString("telefono"));
+                }
+                return null;
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar cliente.", e);
+        }
+    }
+
 }
