@@ -1,15 +1,12 @@
 package cl.duoc.pasteleria.controller;
 
 import cl.duoc.pasteleria.dao.PersistenciaException;
-import cl.duoc.pasteleria.dao.ProductoDaoImpl;
 import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Cupcake;
 import cl.duoc.pasteleria.model.Producto;
 import cl.duoc.pasteleria.model.Torta;
-import javafx.beans.property.SimpleObjectProperty;
+import cl.duoc.pasteleria.repository.ProductoRepository;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -30,8 +27,7 @@ public class ListaController {
 
     @FXML private Label lblEstado;
 
-    private final ProductoDaoImpl productoDao = new ProductoDaoImpl();
-    private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
+    private final ProductoRepository repository = new ProductoRepository();
 
     @FXML
     public void initialize() {
@@ -54,7 +50,26 @@ public class ListaController {
             return new SimpleStringProperty(tipo);
         });
 
-        //cargarProductos();
+        cargarProductos();
+    }
+
+    private void cargarProductos() {
+        try {
+            repository.cargarProductos();
+            lblEstado.setText("Productos cargados: " + repository.getProductos().size());
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
+        }
+    }
+
+    private void mostrarError(String mensaje, Exception e) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(mensaje);
+        alert.setContentText(e.getMessage());
+        alert.showAndWait();
+        lblEstado.setText("Se produjo un error. Revisa la conexión.");
+        e.printStackTrace();
     }
 
 
