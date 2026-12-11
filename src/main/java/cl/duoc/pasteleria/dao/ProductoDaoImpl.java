@@ -19,7 +19,7 @@ public class ProductoDaoImpl implements ProductoDao {
         List<Producto> listaProducto = new ArrayList<>();
 
         String sql = "SELECT p.*, c.nombreCompleto, c.telefono FROM producto p JOIN cliente c" +
-                "ON p.rut_cliente = c.rut";
+                " ON p.rut_cliente = c.rut";
 
         try (Connection con = DatabaseConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
