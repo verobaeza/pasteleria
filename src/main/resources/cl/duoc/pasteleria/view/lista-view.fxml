@@ -16,7 +16,7 @@
             <HBox prefHeight="38.0" prefWidth="938.0" />
             <VBox prefHeight="441.0" prefWidth="938.0">
                <children>
-                  <TableView prefHeight="432.0" prefWidth="938.0">
+                  <TableView fx:id="tablaProductos" prefHeight="432.0" prefWidth="938.0">
                     <columns>
                       <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código" />
                       <TableColumn fx:id="colNombre" prefWidth="75.0" text="Nombre" />

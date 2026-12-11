@@ -49,7 +49,7 @@ public class ListaController {
             }
             return new SimpleStringProperty(tipo);
         });
-
+        tablaProductos.setItems(repository.getProductos());
         cargarProductos();
     }
 
