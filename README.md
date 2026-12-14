@@ -28,9 +28,10 @@ Pastelería que vende 2 tipos de productos: tortas y cupcakes.
 
 ## C3: Comportamiento común (interfaz)
 
-- **Interfaz `Regalable`:**
+- **Interfaz `InterfazCupcake`:**
     - `llevaCajaRegalo()`
     - `registrarCajaRegalo()`
+    - `calcularDescuento()`
 - Solo la implementa la clase `Cupcake`
 
 ## C4: Entidad relacionada (colaboración entre objetos y relación de uno a muchos)
