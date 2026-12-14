@@ -113,6 +113,15 @@ public class ProductoDaoImpl implements ProductoDao {
 
     @Override
     public void eliminar(String codigo) throws PersistenciaException {
+        String sql = "DELETE FROM producto WHERE codigo=?";
+        try (Connection con = DatabaseConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar el producto de la base de datos", e);
+        }
+
 
     }
 
