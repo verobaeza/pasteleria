@@ -1,0 +1,118 @@
+package cl.duoc.pasteleria.controller;
+
+import cl.duoc.pasteleria.app.AppNavigator;
+import cl.duoc.pasteleria.dao.PersistenciaException;
+import cl.duoc.pasteleria.model.Cliente;
+import cl.duoc.pasteleria.model.Cupcake;
+import cl.duoc.pasteleria.model.Producto;
+import cl.duoc.pasteleria.model.Torta;
+import cl.duoc.pasteleria.repository.ProductoRepository;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+public class ListaController {
+    @FXML private TableView<Producto> tablaProductos;
+    @FXML private TableColumn<Producto, String> colCodigo;
+    @FXML private TableColumn<Producto, String> colNombre;
+    @FXML private TableColumn<Producto, Integer> colCantidad;
+    @FXML private TableColumn<Producto, String> colRutCliente;
+    @FXML private TableColumn<Producto, Double> colPrecio;
+    @FXML private TableColumn<Producto, String> colTipo;
+
+    @FXML private Label lblEstado;
+
+    private final ProductoRepository repository = new ProductoRepository();
+
+    @FXML
+    public void initialize() {
+        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colCantidad.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
+        colRutCliente.setCellValueFactory(cellData -> {
+            Cliente cliente = cellData.getValue().getCliente();
+            return new SimpleStringProperty(cliente.getRut());
+        });
+        colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioFinal"));
+        colTipo.setCellValueFactory(cellData -> {
+            Producto prod = cellData.getValue();
+            String tipo="";
+            if (prod instanceof Torta) {
+                tipo = "Torta";
+            } else if (prod instanceof Cupcake) {
+                tipo = "Cupcake";
+            }
+            return new SimpleStringProperty(tipo);
+        });
+        tablaProductos.setItems(repository.getProductos());
+        cargarProductos();
+    }
+
+    private void cargarProductos() {
+        try {
+            repository.cargarProductos();
+            lblEstado.setText("Productos cargados: " + repository.getProductos().size());
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
+        }
+    }
+
+    @FXML
+    private void eliminarProducto() {
+        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona un Producto");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
+            alerta.showAndWait();
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar a " + seleccionado.getCodigo() + "?");
+        confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
+        //confirmacion.showAndWait().filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
+        //        .ifPresent(respuesta -> repository.eliminar(seleccionado.getCodigo()));
+        //cargarProductos();
+
+    }
+
+    @FXML
+    private void actualizarProducto(){
+        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona un Producto");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Selecciona una fila de la tabla para actualizar.");
+            alerta.showAndWait();
+            return;
+        }
+        abrirFormulario(); // cambiar, debe mandar producto seleccionado
+    }
+
+
+
+    private void mostrarError(String mensaje, Exception e) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(mensaje);
+        alert.setContentText(e.getMessage());
+        alert.showAndWait();
+        lblEstado.setText("Se produjo un error. Revisa la conexión.");
+        e.printStackTrace();
+    }
+
+    @FXML
+    private void abrirFormulario() {
+        AppNavigator.showView("form-view.fxml", "");
+    }
+
+
+
+}

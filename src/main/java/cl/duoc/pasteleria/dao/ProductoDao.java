@@ -1,5 +1,6 @@
 package cl.duoc.pasteleria.dao;
 
+import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Producto;
 import java.util.List;
 
@@ -12,5 +13,6 @@ public interface ProductoDao {
 
     void eliminar (String codigo) throws PersistenciaException;
 
+    Cliente buscarCliente(String rut) throws PersistenciaException;
 
 }
