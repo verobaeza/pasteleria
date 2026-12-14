@@ -76,9 +76,15 @@ public class ListaController {
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText("¿Eliminar a " + seleccionado.getCodigo() + "?");
         confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
-        //confirmacion.showAndWait().filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
-        //        .ifPresent(respuesta -> repository.eliminar(seleccionado.getCodigo()));
-        //cargarProductos();
+        confirmacion.showAndWait().filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
+                .ifPresent(respuesta -> {
+                    try {
+                        repository.eliminar(seleccionado.getCodigo());
+                    } catch (PersistenciaException e) {
+                        mostrarError("No fue posible eliminar el producto.", e);
+                    }
+                });
+        cargarProductos();
 
     }
 
