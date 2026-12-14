@@ -61,8 +61,8 @@
          <children>
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="1000.0" spacing="50.0">
                <children>
-                  <Button mnemonicParsing="false" text="Editar" />
-                  <Button mnemonicParsing="false" text="Eliminar" />
+                  <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Editar" />
+                  <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar" />
                   <Button mnemonicParsing="false" onAction="#abrirFormulario" text="Agregar producto" />
                </children>
             </HBox>

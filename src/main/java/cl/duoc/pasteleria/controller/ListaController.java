@@ -61,6 +61,43 @@ public class ListaController {
         }
     }
 
+    @FXML
+    private void eliminarProducto() {
+        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona un Producto");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
+            alerta.showAndWait();
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar a " + seleccionado.getCodigo() + "?");
+        confirmacion.setContentText("Esta acción quitará el registro de la lista actual.");
+        //confirmacion.showAndWait().filter(respuesta -> respuesta == javafx.scene.control.ButtonType.OK)
+        //        .ifPresent(respuesta -> repository.eliminar(seleccionado.getCodigo()));
+        //cargarProductos();
+
+    }
+
+    @FXML
+    private void actualizarProducto(){
+        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona un Producto");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Selecciona una fila de la tabla para actualizar.");
+            alerta.showAndWait();
+            return;
+        }
+        abrirFormulario(); // cambiar, debe mandar producto seleccionado
+    }
+
+
+
     private void mostrarError(String mensaje, Exception e) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
