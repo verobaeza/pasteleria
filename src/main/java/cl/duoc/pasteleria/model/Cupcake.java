@@ -1,6 +1,6 @@
 package cl.duoc.pasteleria.model;
 
-public class Cupcake extends Producto implements Regalable{
+public class Cupcake extends Producto implements InterfazCupcake {
     private String cobertura;
     private boolean conCajaRegalo;
 
@@ -29,13 +29,32 @@ public class Cupcake extends Producto implements Regalable{
     }
 
     @Override
+    public double calcularDescuento(double subtotal) {
+
+        double porcentajeDescuento;
+
+        if (this.getCantidad() < 3) {
+            porcentajeDescuento = 0;
+        } else if (this.getCantidad() <= 5) {
+            porcentajeDescuento = 0.05;
+        } else if (this.getCantidad() <= 9) {
+            porcentajeDescuento = 0.10;
+        } else {
+            porcentajeDescuento = 0.15;
+        }
+
+        return subtotal * porcentajeDescuento;
+    }
+
+    @Override
     public double getPrecioFinal() {
-        double precio = this.getPrecioBase() * this.getCantidad();
+        double subtotal = this.getPrecioBase() * this.getCantidad();
 
         if (this.conCajaRegalo){
-            precio += 2000;
+            subtotal += 2000;
         }
-        return precio;
+
+        return subtotal-calcularDescuento(subtotal);
     }
 
     @Override
