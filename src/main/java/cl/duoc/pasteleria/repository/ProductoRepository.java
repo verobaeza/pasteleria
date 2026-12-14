@@ -28,6 +28,10 @@ public class ProductoRepository {
         productoDao.eliminar(codigo);
     }
 
+    public void actualizar (Producto producto) throws PersistenciaException {
+        productoDao.actualizar(producto);
+    }
+
     public Cliente buscarCliente (String rutCliente) throws PersistenciaException {
         return productoDao.buscarCliente(rutCliente);
     }

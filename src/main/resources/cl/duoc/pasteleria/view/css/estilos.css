@@ -1,0 +1,312 @@
+
+/* ==========================================
+   PASTELERÍA DULCE ENCANTO
+   PALETA: CHOCOLATE, CREMA, CANELA Y BEIGE
+========================================== */
+
+/* ===== ESTILO GENERAL ===== */
+
+.root {
+    -fx-background-color: #F6F0E8;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ===== ENCABEZADO ===== */
+
+.header {
+    -fx-background-color: #704C3E;
+    -fx-padding: 20px 30px;
+    -fx-spacing: 5px;
+}
+
+.titulo-pasteleria {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF8EF;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #E6D7C7;
+}
+
+/* ===== TITULOS Y TEXTOS ===== */
+
+.label {
+    -fx-text-fill: #704C3E;
+}
+
+.header .titulo-pasteleria {
+    -fx-text-fill: #FFF8EF;
+}
+
+.header .subtitulo {
+    -fx-text-fill: #E6D7C7;
+}
+
+.titulo-seccion {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #704C3E;
+}
+
+.etiqueta-campo {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #704C3E;
+}
+
+.descripcion {
+    -fx-font-size: 13px;
+    -fx-text-fill: #977E70;
+}
+
+/* ==========================================
+   TABLA DE PRODUCTOS
+========================================== */
+
+.tabla-productos {
+    -fx-background-color: #FFFCF8;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E6D7C7;
+    -fx-border-radius: 10px;
+}
+
+.tabla-productos .column-header-background {
+    -fx-background-color: #E6D7C7;
+}
+
+.tabla-productos .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+}
+
+.tabla-productos .column-header .label {
+    -fx-text-fill: #704C3E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.tabla-productos .table-cell {
+    -fx-text-fill: #59483F;
+    -fx-font-size: 13px;
+    -fx-padding: 10px;
+}
+
+.tabla-productos .table-row-cell {
+    -fx-background-color: #FFFCF8;
+    -fx-cell-size: 42px;
+}
+
+.tabla-productos .table-row-cell:odd {
+    -fx-background-color: #F9F4EE;
+}
+
+.tabla-productos .table-row-cell:selected {
+    -fx-background-color: #E6D7C7;
+}
+
+.tabla-productos .table-row-cell:hover {
+    -fx-background-color: #F0E5DA;
+}
+
+/* ==========================================
+   FORMULARIO - CONTENEDOR
+========================================== */
+
+.formulario-contenido {
+    -fx-background-color: #F6F0E8;
+    -fx-padding: 30px 45px 25px 45px;
+    -fx-spacing: 35px;
+}
+
+/* ==========================================
+   CAMPOS DE TEXTO
+========================================== */
+
+.campo {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #D9C6B6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #59483F;
+    -fx-prompt-text-fill: #B5A397;
+    -fx-font-size: 13px;
+    -fx-pref-height: 36px;
+    -fx-padding: 6px 10px;
+}
+
+.campo:focused {
+    -fx-border-color: #A77B68;
+    -fx-border-width: 1.5px;
+    -fx-background-color: #FFFCF8;
+}
+
+/* ==========================================
+   COMBOBOX
+========================================== */
+
+.combo-formulario {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #D9C6B6;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-pref-height: 36px;
+    -fx-font-size: 13px;
+}
+
+.combo-formulario:focused {
+    -fx-border-color: #A77B68;
+    -fx-background-color: #FFFCF8;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+}
+
+.combo-formulario .list-cell {
+    -fx-text-fill: #704C3E;
+    -fx-background-color: #FFFCF8;
+}
+
+.combo-formulario .list-cell:hover {
+    -fx-background-color: #F0E5DA;
+}
+
+/* ==========================================
+   TITLED PANE - TORTAS Y CUPCAKES
+========================================== */
+
+.titled-pane.seccion-formulario {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #D9C6B6;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+}
+
+.titled-pane.seccion-formulario > .title {
+    -fx-background-color: #E6D7C7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-color: #D9C6B6;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 13px 15px;
+}
+
+.titled-pane.seccion-formulario > .title > .text {
+    -fx-fill: #704C3E;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.titled-pane.seccion-formulario > .title > .arrow-button > .arrow {
+    -fx-background-color: #704C3E;
+}
+
+.titled-pane.seccion-formulario > .content {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #D9C6B6;
+    -fx-border-width: 0;
+    -fx-padding: 15px;
+}
+
+/* ==========================================
+   CHECKBOX
+========================================== */
+
+.check-box {
+    -fx-text-fill: #704C3E;
+    -fx-font-size: 13px;
+}
+
+.check-box .box {
+    -fx-background-color: #FFFCF8;
+    -fx-border-color: #A77B68;
+    -fx-border-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #A77B68;
+    -fx-border-color: #A77B68;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ==========================================
+   BOTONES GENERALES - LISTADO
+========================================== */
+
+.boton {
+    -fx-pref-height: 38px;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFF8EF;
+    -fx-background-radius: 7px;
+    -fx-cursor: hand;
+}
+
+.boton-editar {
+    -fx-background-color: #A77B68;
+}
+
+.boton-editar:hover {
+    -fx-background-color: #906653;
+}
+
+.boton-eliminar {
+    -fx-background-color: #C99A9A;
+}
+
+.boton-eliminar:hover {
+    -fx-background-color: #B77F7F;
+}
+
+.boton-agregar {
+    -fx-background-color: #704C3E;
+}
+
+.boton-agregar:hover {
+    -fx-background-color: #59392E;
+}
+
+/* ==========================================
+   BOTONES DEL FORMULARIO
+========================================== */
+
+.button.boton-volver {
+    -fx-background-color: #A77B68;
+    -fx-text-fill: #FFF8EF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.button.boton-volver:hover {
+    -fx-background-color: #906653;
+}
+
+.button.boton-guardar {
+    -fx-background-color: #704C3E;
+    -fx-text-fill: #FFF8EF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.button.boton-guardar:hover {
+    -fx-background-color: #59392E;
+}
+
+/* ==========================================
+   MENSAJES DE ESTADO
+========================================== */
+
+.estado {
+    -fx-font-size: 12px;
+    -fx-text-fill: #977E70;
+}
