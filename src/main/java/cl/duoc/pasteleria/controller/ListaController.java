@@ -9,13 +9,12 @@ import cl.duoc.pasteleria.model.Torta;
 import cl.duoc.pasteleria.repository.ProductoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class ListaController {
+    @FXML private TextField txtBuscar;
+
     @FXML private TableView<Producto> tablaProductos;
     @FXML private TableColumn<Producto, String> colCodigo;
     @FXML private TableColumn<Producto, String> colNombre;
@@ -57,7 +56,7 @@ public class ListaController {
             repository.cargarProductos();
             lblEstado.setText("Productos cargados: " + repository.getProductos().size());
         } catch (PersistenciaException e) {
-            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
+            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.");
         }
     }
 
@@ -81,7 +80,7 @@ public class ListaController {
                     try {
                         repository.eliminar(seleccionado.getCodigo());
                     } catch (PersistenciaException e) {
-                        mostrarError("No fue posible eliminar el producto.", e);
+                        mostrarError("No fue posible eliminar el producto.");
                     }
                 });
         cargarProductos();
@@ -102,16 +101,34 @@ public class ListaController {
         abrirFormulario(); // cambiar, debe mandar producto seleccionado
     }
 
+    @FXML
+    private void buscarProducto(){
+        String buscar = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim();
+        if (buscar.isEmpty()) {
+            mostrarError("Ingrese un nombre para realizar la búsqueda.");
+            txtBuscar.requestFocus();
+            return;
+        }
+        try {
+            repository.buscarProducto(buscar);
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible cargar los productos.");
+        }
+    }
 
+    @FXML
+    private void limpiarBusqueda() {
+        txtBuscar.clear();
+        cargarProductos();
+    }
 
-    private void mostrarError(String mensaje, Exception e) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Error");
-        alert.setHeaderText(mensaje);
-        alert.setContentText(e.getMessage());
-        alert.showAndWait();
-        lblEstado.setText("Se produjo un error. Revisa la conexión.");
-        e.printStackTrace();
+    private void mostrarError(String mensaje) {
+        lblEstado.getStyleClass().remove("label-success");
+        if (!lblEstado.getStyleClass().contains("label-error")) {
+            lblEstado.getStyleClass().add("label-error");
+        }
+        lblEstado.setText(mensaje);
+
     }
 
     @FXML

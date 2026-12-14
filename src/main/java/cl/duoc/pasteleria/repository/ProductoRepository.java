@@ -35,4 +35,8 @@ public class ProductoRepository {
     public Cliente buscarCliente (String rutCliente) throws PersistenciaException {
         return productoDao.buscarCliente(rutCliente);
     }
+
+    public void buscarProducto(String buscar) throws PersistenciaException {
+        productos.setAll(productoDao.buscarProducto(buscar));
+    }
 }

@@ -5,79 +5,61 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane stylesheets="@css/estilos.css"
-            maxHeight="-Infinity"
-            maxWidth="-Infinity"
-            minHeight="-Infinity"
-            minWidth="-Infinity"
-            prefHeight="650.0"
-            prefWidth="1000.0"
-            xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.pasteleria.controller.ListaController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1000.0" stylesheets="@css/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.pasteleria.controller.ListaController">
 
    <top>
-      <VBox styleClass="header"
-            prefWidth="1000.0"
-            BorderPane.alignment="CENTER">
+      <VBox prefWidth="1000.0" styleClass="header" BorderPane.alignment="CENTER">
 
-         <Label text="Pastelería Dulce Encanto"
-                styleClass="titulo-pasteleria"/>
-
-         <Label text="Listado de productos"
-                styleClass="subtitulo"/>
+         <Label styleClass="titulo-pasteleria" text="Pastelería Dulce Encanto" />
 
       </VBox>
    </top>
 
    <center>
-      <VBox spacing="18"
-            BorderPane.alignment="CENTER">
+      <VBox spacing="18" BorderPane.alignment="CENTER">
 
          <padding>
-            <Insets top="25" bottom="20" left="35" right="35"/>
+            <Insets bottom="20" left="35" right="35" top="25" />
          </padding>
 
-         <Label text="Listado de productos"
-                styleClass="titulo-seccion"/>
+         <Label styleClass="titulo-seccion" text="Listado de productos" />
 
-         <TableView fx:id="tablaProductos"
-                    styleClass="tabla-productos"
-                    VBox.vgrow="ALWAYS"
-                    prefHeight="432.0">
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Buscar por nombre:" />
+            <TextField fx:id="txtBuscar" prefHeight="38" promptText="Ingrese el nombre del producto..." HBox.hgrow="ALWAYS" />
+
+            <Button mnemonicParsing="false" onAction="#buscarProducto" prefHeight="38" prefWidth="110" styleClass="boton, boton-agregar" text="Buscar" />
+            <Button text="Limpiar"
+                    onAction="#limpiarBusqueda"
+                    mnemonicParsing="false"
+                    styleClass="boton, boton-editar"
+                    prefWidth="110"
+                    prefHeight="38"/>
+         </HBox>
+
+         <TableView fx:id="tablaProductos" prefHeight="432.0" styleClass="tabla-productos" VBox.vgrow="ALWAYS">
 
             <columns>
-               <TableColumn fx:id="colCodigo"
-                            prefWidth="90"
-                            text="Código"/>
+               <TableColumn fx:id="colCodigo" prefWidth="90" text="Código" />
 
-               <TableColumn fx:id="colNombre"
-                            prefWidth="190"
-                            text="Nombre"/>
+               <TableColumn fx:id="colNombre" prefWidth="190" text="Nombre" />
 
-               <TableColumn fx:id="colCantidad"
-                            prefWidth="110"
-                            text="Cantidad"/>
+               <TableColumn fx:id="colCantidad" prefWidth="110" text="Cantidad" />
 
-               <TableColumn fx:id="colRutCliente"
-                            prefWidth="170"
-                            text="RUT Cliente"/>
+               <TableColumn fx:id="colRutCliente" prefWidth="170" text="RUT Cliente" />
 
-               <TableColumn fx:id="colPrecio"
-                            prefWidth="130"
-                            text="Precio"/>
+               <TableColumn fx:id="colPrecio" prefWidth="130" text="Precio" />
 
-               <TableColumn fx:id="colTipo"
-                            prefWidth="140"
-                            text="Tipo"/>
+               <TableColumn fx:id="colTipo" prefWidth="140" text="Tipo" />
             </columns>
 
             <columnResizePolicy>
-               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+               <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
             </columnResizePolicy>
 
          </TableView>
@@ -86,35 +68,20 @@
    </center>
 
    <bottom>
-      <VBox spacing="12"
-            prefHeight="110"
-            BorderPane.alignment="CENTER">
+      <VBox prefHeight="110" spacing="12" BorderPane.alignment="CENTER">
 
          <HBox alignment="CENTER" spacing="18">
 
-            <Button text="Editar"
-                    mnemonicParsing="false"
-                    onAction="#actualizarProducto"
-                    styleClass="boton, boton-editar"
-                    prefWidth="145"/>
+            <Button mnemonicParsing="false" onAction="#actualizarProducto" prefWidth="145" styleClass="boton, boton-editar" text="Editar" />
 
-            <Button text="Eliminar"
-                    mnemonicParsing="false"
-                    onAction="#eliminarProducto"
-                    styleClass="boton, boton-eliminar"
-                    prefWidth="145"/>
+            <Button mnemonicParsing="false" onAction="#eliminarProducto" prefWidth="145" styleClass="boton, boton-eliminar" text="Eliminar" />
 
-            <Button text="+ Agregar producto"
-                    mnemonicParsing="false"
-                    onAction="#abrirFormulario"
-                    styleClass="boton, boton-agregar"
-                    prefWidth="175"/>
+            <Button mnemonicParsing="false" onAction="#abrirFormulario" prefWidth="175" styleClass="boton, boton-agregar" text="+ Agregar producto" />
 
          </HBox>
 
          <HBox alignment="CENTER">
-            <Label fx:id="lblEstado"
-                   styleClass="estado"/>
+            <Label fx:id="lblEstado" styleClass="estado" />
          </HBox>
 
       </VBox>
