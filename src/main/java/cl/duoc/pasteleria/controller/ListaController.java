@@ -12,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.util.Locale;
+
 public class ListaController {
     @FXML private TextField txtBuscar;
 
@@ -20,12 +22,14 @@ public class ListaController {
     @FXML private TableColumn<Producto, String> colNombre;
     @FXML private TableColumn<Producto, Integer> colCantidad;
     @FXML private TableColumn<Producto, String> colRutCliente;
-    @FXML private TableColumn<Producto, Double> colPrecio;
+    @FXML private TableColumn<Producto, String> colPrecio;
     @FXML private TableColumn<Producto, String> colTipo;
 
     @FXML private Label lblEstado;
 
     private final ProductoRepository repository = new ProductoRepository();
+
+    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL"); // para formatear precio final
 
     @FXML
     public void initialize() {
@@ -36,7 +40,9 @@ public class ListaController {
             Cliente cliente = cellData.getValue().getCliente();
             return new SimpleStringProperty(cliente.getRut());
         });
-        colPrecio.setCellValueFactory(new PropertyValueFactory<>("precioFinal"));
+        colPrecio.setCellValueFactory(cellData ->
+                new SimpleStringProperty(formatearCosto(cellData.getValue().getPrecioFinal()))
+        );
         colTipo.setCellValueFactory(cellData -> {
             Producto prod = cellData.getValue();
             String tipo="";
@@ -122,6 +128,7 @@ public class ListaController {
         cargarProductos();
     }
 
+    @FXML
     private void mostrarError(String mensaje) {
         lblEstado.getStyleClass().remove("label-success");
         if (!lblEstado.getStyleClass().contains("label-error")) {
@@ -136,6 +143,8 @@ public class ListaController {
         AppNavigator.showView("form-view.fxml", "");
     }
 
-
+    private String formatearCosto(double precioFinal) {
+        return String.format(LOCALE_CL, "$%,.0f", precioFinal);
+    }
 
 }
