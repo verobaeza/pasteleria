@@ -98,7 +98,7 @@ public class ListaController {
             alerta.showAndWait();
             return;
         }
-        abrirFormulario(); // cambiar, debe mandar producto seleccionado
+        AppNavigator.abrirFormularioParaEditar(seleccionado);
     }
 
     @FXML
