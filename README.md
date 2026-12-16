@@ -8,6 +8,7 @@ Pastelería que vende 2 tipos de productos: tortas y cupcakes.
     - nombre
     - cantidad
     - precioBase
+    - cliente
     - id_tipo (llave foránea a la tabla `tipo`)
 - **Subtipo 1:** `Torta`
     - relleno (manjar, frambuesa y chocolate)
@@ -45,5 +46,4 @@ Pastelería que vende 2 tipos de productos: tortas y cupcakes.
 
 ## C5: Identificador único (validación de formato)
 
-- Formato: `PRO` + 4 dígitos
-- Ejemplos válidos: `PRO0000`, `PRO0001`
+- El código no puede repetirse
