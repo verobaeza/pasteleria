@@ -42,7 +42,7 @@ public class FormController {
 
         txtNombre.setText(producto.getNombre());
         txtCantidad.setText(String.valueOf(producto.getCantidad()));
-        txtPrecioBase.setText(String.valueOf(producto.getPrecioBase()));
+        txtPrecioBase.setText(String.valueOf((int) producto.getPrecioBase()));
         txtRutCliente.setText(producto.getCliente().getRut());
 
         if (producto instanceof Torta torta) {
