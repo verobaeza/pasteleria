@@ -17,4 +17,5 @@ public interface ProductoDao {
 
     List<Producto> buscarProducto(String nombre) throws PersistenciaException;
 
+    boolean existeCodigo(String codigo) throws PersistenciaException;
 }

@@ -100,6 +100,18 @@ public class FormController {
             return;
         }
 
+        try {
+            if (productoEditar == null && repository.existeCodigo(codigo)) {
+                mostrarError("Ya existe un producto registrado con el código " + codigo);
+                txtCodigo.requestFocus();
+                return;
+            }
+
+        } catch (PersistenciaException e) {
+            mostrarError("No fue posible verificar el código del producto.");
+            return;
+        }
+
         if (nombre.isEmpty()) {
             mostrarError("El nombre es obligatorio.");
             txtNombre.requestFocus();
@@ -193,7 +205,7 @@ public class FormController {
             volverLista();
 
         } catch (PersistenciaException e) {
-            mostrarError("No fue posible buscar el RUT del cliente.");
+            mostrarError("No fue posible guardar el producto.");
         }
 
     }

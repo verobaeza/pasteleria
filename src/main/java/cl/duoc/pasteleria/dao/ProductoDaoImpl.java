@@ -23,8 +23,8 @@ public class ProductoDaoImpl implements ProductoDao {
                 " ON p.rut_cliente = c.rut";
 
         try (Connection con = DatabaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()) {
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
             int tipo;
             while (rs.next()) {
                 tipo = rs.getInt("id_tipo");
@@ -152,7 +152,7 @@ public class ProductoDaoImpl implements ProductoDao {
     public void eliminar(String codigo) throws PersistenciaException {
         String sql = "DELETE FROM producto WHERE codigo=?";
         try (Connection con = DatabaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, codigo);
             ps.executeUpdate();
         } catch (SQLException e) {
@@ -235,6 +235,27 @@ public class ProductoDaoImpl implements ProductoDao {
         }
 
         return listaProducto;
+    }
+
+    public boolean existeCodigo(String codigo) throws PersistenciaException {
+        String sql = "SELECT * FROM producto WHERE codigo = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, codigo);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al verificar el código del producto.", e);
+        }
     }
 
 }

@@ -39,4 +39,8 @@ public class ProductoRepository {
     public void buscarProducto(String buscar) throws PersistenciaException {
         productos.setAll(productoDao.buscarProducto(buscar));
     }
+
+    public boolean existeCodigo(String codigo) throws PersistenciaException {
+        return productoDao.existeCodigo(codigo);
+    }
 }
