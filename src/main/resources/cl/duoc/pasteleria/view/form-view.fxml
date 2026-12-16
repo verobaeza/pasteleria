@@ -25,15 +25,11 @@
     <!-- ENCABEZADO -->
     <top>
         <VBox styleClass="header"
-              prefHeight="100.0"
-              spacing="5">
+              prefWidth="1000.0"
+              BorderPane.alignment="CENTER">
 
             <Label text="Pastelería Dulce Encanto"
                    styleClass="titulo-pasteleria"/>
-
-            <Label text="Gestión de productos"
-                   styleClass="subtitulo"/>
-
         </VBox>
     </top>
 
@@ -54,7 +50,7 @@
             <VBox spacing="22"
                   HBox.hgrow="ALWAYS">
 
-                <Label text="Datos generales"
+                <Label text="Datos del producto"
                        styleClass="titulo-seccion"/>
 
                 <GridPane hgap="15"

@@ -15,4 +15,6 @@ public interface ProductoDao {
 
     Cliente buscarCliente(String rut) throws PersistenciaException;
 
+    List<Producto> buscarProducto(String nombre) throws PersistenciaException;
+
 }

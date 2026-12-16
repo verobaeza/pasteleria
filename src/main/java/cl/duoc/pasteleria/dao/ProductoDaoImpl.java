@@ -5,6 +5,7 @@ import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Cupcake;
 import cl.duoc.pasteleria.model.Producto;
 import cl.duoc.pasteleria.model.Torta;
+import javafx.collections.ObservableList;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -179,6 +180,61 @@ public class ProductoDaoImpl implements ProductoDao {
         } catch (SQLException e) {
             throw new PersistenciaException("Error al buscar cliente.", e);
         }
+    }
+
+    @Override
+    public List<Producto> buscarProducto(String nombre) throws PersistenciaException {
+        List<Producto> listaProducto = new ArrayList<>();
+
+        String sql = "SELECT p.*, c.nombreCompleto, c.telefono FROM producto p JOIN cliente c" +
+                " ON p.rut_cliente = c.rut WHERE p.nombre LIKE ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + nombre + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                int tipo;
+
+                while (rs.next()) {
+                    tipo = rs.getInt("id_tipo");
+
+                    Cliente cliente = new Cliente(
+                            rs.getString("rut_cliente"),
+                            rs.getString("nombreCompleto"),
+                            rs.getString("telefono")
+                    );
+
+                    if (tipo == 1) {
+                        listaProducto.add(new Torta(
+                                rs.getString("codigo"),
+                                rs.getString("nombre"),
+                                rs.getInt("cantidad"),
+                                rs.getDouble("precioBase"),
+                                cliente,
+                                rs.getString("relleno"),
+                                rs.getString("masa")
+                        ));
+                    } else if (tipo == 2) {
+                        listaProducto.add(new Cupcake(
+                                rs.getString("codigo"),
+                                rs.getString("nombre"),
+                                rs.getInt("cantidad"),
+                                rs.getDouble("precioBase"),
+                                cliente,
+                                rs.getString("cobertura"),
+                                rs.getBoolean("conCajaRegalo")
+                        ));
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar productos por nombre.", e);
+        }
+
+        return listaProducto;
     }
 
 }

@@ -4,6 +4,7 @@ import cl.duoc.pasteleria.app.AppNavigator;
 import cl.duoc.pasteleria.dao.PersistenciaException;
 import cl.duoc.pasteleria.model.Cliente;
 import cl.duoc.pasteleria.model.Cupcake;
+import cl.duoc.pasteleria.model.Producto;
 import cl.duoc.pasteleria.model.Torta;
 import cl.duoc.pasteleria.repository.ProductoRepository;
 import javafx.fxml.FXML;
@@ -26,6 +27,38 @@ public class FormController {
     @FXML private Label lblEstado;
 
     private final ProductoRepository repository = new ProductoRepository();
+
+    private Producto productoEditar;
+
+    @FXML
+    public void setProducto(Producto producto) {
+        this.productoEditar = producto;
+
+        txtCodigo.setText(producto.getCodigo());
+        txtCodigo.setDisable(true); // no editable
+
+        cmbTipo.setValue(producto instanceof Torta ? "Torta" : "Cupcake");
+        cmbTipo.setDisable(true); // no editable
+
+        txtNombre.setText(producto.getNombre());
+        txtCantidad.setText(String.valueOf(producto.getCantidad()));
+        txtPrecioBase.setText(String.valueOf((int) producto.getPrecioBase()));
+        txtRutCliente.setText(producto.getCliente().getRut());
+
+        if (producto instanceof Torta torta) {
+            cmbRelleno.setValue(torta.getRelleno());
+            txtMasa.setText(torta.getMasa());
+            cmbRelleno.setDisable(false);
+            txtMasa.setDisable(false);
+        } else if (producto instanceof Cupcake cupcake) {
+            txtCobertura.setText(cupcake.getCobertura());
+            chkConCajaRegalo.setSelected(cupcake.isConCajaRegalo());
+            txtCobertura.setDisable(false);
+            chkConCajaRegalo.setDisable(false);
+        }
+
+    }
+
 
     @FXML
     public void initialize() {
@@ -130,7 +163,14 @@ public class FormController {
                     return;
                 }
 
-                repository.insertar(new Torta(codigo, nombre, cantidad, precioBase, cliente, relleno, masa));
+                Torta torta = new Torta(codigo, nombre, cantidad, precioBase, cliente, relleno, masa);
+
+                if (productoEditar == null) {
+                    repository.insertar(torta);
+                } else {
+                    repository.actualizar(torta);
+                }
+
             } else if (tipo.equals("Cupcake")) {
                 String cobertura = txtCobertura.getText() == null ? "" : txtCobertura.getText().trim();
                 boolean conCajaRegalo = chkConCajaRegalo.isSelected();
@@ -141,7 +181,14 @@ public class FormController {
                     return;
                 }
 
-                repository.insertar(new Cupcake(codigo, nombre, cantidad, precioBase, cliente, cobertura, conCajaRegalo));
+                Cupcake cupcake = new Cupcake(codigo, nombre, cantidad, precioBase, cliente, cobertura, conCajaRegalo);
+
+                if (productoEditar == null) {
+                    repository.insertar(cupcake);
+
+                } else {
+                    repository.actualizar(cupcake);
+                }
             }
             volverLista();
 
